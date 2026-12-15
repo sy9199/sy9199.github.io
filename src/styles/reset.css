@@ -1,0 +1,2 @@
+/* 기존 초기화 규칙을 한 번만 불러온다. */
+@import 'antd/dist/reset.css';

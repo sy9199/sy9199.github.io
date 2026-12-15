@@ -1,0 +1,82 @@
+:global(.ant-modal) .dialog {
+    --dialog-padding: var(--space-8);
+    padding: var(--dialog-padding);
+}
+
+.dialog .closeButton {
+    top: var(--dialog-padding);
+    inset-inline-end: var(--dialog-padding);
+}
+
+.dialog .dialogTitle {
+    font-size: 21px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.04em;
+}
+
+.dialog .footer {
+    margin-top: var(--space-8);
+}
+
+.footer button {
+    min-width: 104px;
+    height: 42px;
+    font-weight: var(--font-weight-semibold);
+}
+
+.form {
+    --form-text: #1b2538;
+    padding-top: 22px;
+    color: var(--form-text);
+}
+
+.form .label {
+    font-size: var(--font-size-label);
+    font-weight: 650;
+    color: var(--form-text);
+}
+
+.requiredMark {
+    color: var(--color-required);
+    margin-inline-start: var(--space-1);
+}
+
+.form .radioGroup {
+    display: flex;
+    gap: 6px 18px;
+    flex-wrap: wrap;
+}
+
+.form .radioItem {
+    align-items: center;
+    margin-inline-end: 0;
+    min-height: 36px;
+}
+
+.form .numberField {
+    width: 108px;
+}
+
+.form .numberInput {
+    text-align: right;
+}
+
+.multiplier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+}
+
+@media (min-width: 851px) {
+    .form .criteria { grid-template-columns: 1fr 1.22fr 1.05fr 0.85fr; }
+}
+
+@media (max-width: 850px) {
+    :global(.ant-modal) .dialog { --dialog-padding: var(--space-6); }
+}
+
+@media (max-width: 650px) {
+    :global(.ant-modal) .dialog { --dialog-padding: var(--space-5); }
+    .footer button { flex: 1; min-width: 0; }
+}

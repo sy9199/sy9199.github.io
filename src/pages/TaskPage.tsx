@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button, Card, Input, Table, Tag, Typography } from 'antd'
 import dayjs from 'dayjs'
 import { Controller, useForm } from 'react-hook-form'
+import { Link } from 'react-router-dom'
 import { z } from 'zod'
 
 // 입력값과 표에 표시하는 작업의 데이터 구조를 각각 정의한다.
@@ -16,10 +17,12 @@ type Task = {
   title: string
   status: '대기' | '진행 중' | '완료'
   createdAt: string
+  path?: string
 }
 
 const taskKey = ['tasks']
 const sampleTasks: Task[] = [
+  { id: 'benefits', title: '급여 등록/수정', status: '진행 중', createdAt: '2026-12-15', path: '/benefits' },
   { id: 'sample-1', title: '공통 레이아웃 구성', status: '완료', createdAt: '2026-12-09' },
   { id: 'sample-2', title: '작업 목록 화면 검토', status: '진행 중', createdAt: '2026-12-10' },
   { id: 'sample-3', title: '입력 폼 접근성 확인', status: '대기', createdAt: '2026-12-11' },
@@ -53,11 +56,11 @@ export function TaskPage() {
 
   return (
     <>
-      <Typography.Title level={1}>작업 목록</Typography.Title>
+      <Typography.Title level={1} className="page-title">작업 목록</Typography.Title>
       <Typography.Paragraph type="secondary">
         샘플 작업을 확인하고 새 작업을 추가해 보세요. 추가한 작업은 새로고침하면 초기화됩니다.
       </Typography.Paragraph>
-      <Card className="task-form-card">
+      <Card className="form-panel">
         <form onSubmit={handleSubmit(addTask)}>
           <label className="field-label" htmlFor="task-title">작업 이름</label>
           <div className="form-row">
@@ -65,7 +68,7 @@ export function TaskPage() {
               name="title"
               control={control}
               render={({ field, fieldState }) => (
-                <div className="task-field">
+                <div className="form-field">
                   <Input
                     {...field}
                     id="task-title"
@@ -92,7 +95,11 @@ export function TaskPage() {
         pagination={false}
         scroll={{ x: 460 }}
         columns={[
-          { title: '작업', dataIndex: 'title' },
+          {
+            title: '작업',
+            dataIndex: 'title',
+            render: (_, task) => task.path ? <Link to={task.path}>{task.title}</Link> : task.title,
+          },
           {
             title: '상태',
             dataIndex: 'status',

@@ -1,0 +1,52 @@
+import { useState } from 'react'
+import { Checkbox, Radio } from 'antd'
+import styled from 'styled-components'
+import { BenefitForm } from './Benefit.styles'
+
+// 짧은 스타일도 함수 컴포넌트 밖에서 한 번만 선언한다.
+const ClassResult = styled.div`
+    code {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+`
+
+export default function Benefit() {
+    const [isActive, setActive] = useState(true)
+    const [isDisabled, setDisabled] = useState(false)
+    const gridClass = 'form-grid criteria'
+    const itemClass = [
+        'item',
+        isActive && 'active',
+        isDisabled && 'disabled',
+    ].filter(Boolean).join(' ')
+
+    return (
+        <BenefitForm>
+            <div className="button-group">
+                <Checkbox checked={isActive} onChange={e => setActive(e.target.checked)}>강조 표시</Checkbox>
+                <Checkbox checked={isDisabled} onChange={e => setDisabled(e.target.checked)}>입력 잠금</Checkbox>
+            </div>
+
+            <div className={itemClass}>
+                <div className={gridClass}>
+                    <strong>급여구분</strong>
+                    <Radio.Group
+                        aria-label="급여구분"
+                        defaultValue="퇴직급여"
+                        disabled={isDisabled}
+                        options={['퇴직급여', '퇴직격려']}
+                        classNames={{ root: 'radio-group', item: 'radio-item' }}
+                    />
+                </div>
+            </div>
+
+            <ClassResult>
+                <output>
+                    조건부 클래스<code>{itemClass}</code>
+                    전역 + 하위 요소<code>{gridClass}</code>
+                </output>
+            </ClassResult>
+        </BenefitForm>
+    )
+}

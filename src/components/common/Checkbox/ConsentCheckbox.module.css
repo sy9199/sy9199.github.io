@@ -1,0 +1,16 @@
+.consent {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-1);
+}
+
+.requiredMark {
+    margin-inline-start: var(--space-1);
+    color: var(--color-required);
+}
+
+.description {
+    padding-inline-start: var(--space-6);
+    color: var(--color-muted);
+    font-size: var(--font-size-label);
+}

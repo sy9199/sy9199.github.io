@@ -6,10 +6,11 @@ export function AppLayout() {
     <>
       <header className="site-header">
         <div className="page-width">
-          <Link className="brand" to="/">
+          <Link className="site-brand" to="/">
             <span className="brand-icon"><AppstoreOutlined /></span>
             작업 보드
           </Link>
+          <Link to="/guide">개발 가이드</Link>
         </div>
       </header>
       <main className="page-width page-content">

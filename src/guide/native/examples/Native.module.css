@@ -1,0 +1,142 @@
+.demo {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    font: 16px/1.5 system-ui, sans-serif;
+    color: #17233b;
+    overflow-wrap: anywhere;
+}
+
+.demo fieldset {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.demo legend, .label {
+    display: block;
+    width: auto;
+    margin: 0 0 8px;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+}
+
+.field, .button {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 9px 13px;
+    border: 1px solid #8491a7;
+    border-radius: 8px;
+    background-color: white;
+    color: #17233b;
+    font: inherit;
+}
+
+.field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+textarea.field {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.field[aria-invalid="true"] { border-color: #bb233b; }
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.choice input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #2858c5;
+    margin: 0;
+}
+
+:is(.choice:has(:disabled), .field:disabled) {
+    color: #626f83;
+    cursor: not-allowed;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.button, select.field:enabled, button.field:enabled { cursor: pointer; }
+.button:hover { background-color: #eff4ff; }
+.button.primary { color: white; background-color: #2858c5; border-color: #2858c5; }
+.button.primary:hover { background-color: #1c449c; }
+
+.field:focus-visible, .choice input:focus-visible, .button:focus-visible {
+    outline: 3px solid #356ad6;
+    outline-offset: 3px;
+}
+
+.status {
+    display: block;
+    padding: 10px 14px;
+    background: #eff4ff;
+    color: #243f78;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    font-size: 14px;
+}
+
+.error { display: block; margin-top: 6px; color: #a01a31; }
+.hint { font-size: 14px; color: #536176; }
+
+.trigger, .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.trigger::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.trigger[aria-expanded="true"]::after { transform: rotate(225deg); }
+
+.list {
+    box-sizing: border-box;
+    padding: 4px;
+    max-height: 192px;
+    overflow-y: auto;
+    background: white;
+    margin: 8px 0 0;
+    border: 1px solid #8491a7;
+    border-radius: 8px;
+}
+
+.option {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.option[aria-selected="true"] { font-weight: 700; color: #214ca5; }
+.option:hover:not([aria-disabled="true"]) { background: #eef4ff; }
+.option[data-active="true"] { outline: 2px solid #2858c5; outline-offset: -2px; }
+.option[aria-disabled="true"] { color: #687489; cursor: not-allowed; }

@@ -1,0 +1,100 @@
+/* 페이지와 목록 */
+.content-area {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.page-heading,
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.page-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.page-heading .page-title {
+    margin: 0;
+    font-size: var(--font-size-title);
+}
+
+.page-description {
+    margin-block: var(--space-3) var(--space-6);
+    color: var(--color-muted);
+}
+
+.table-toolbar > .button-group,
+.search-area > .button-group {
+    margin-inline-start: auto;
+}
+
+/* 검색 조건과 입력 폼 */
+.search-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+}
+
+.search-area > .form-field {
+    flex-basis: 12rem;
+}
+
+.form-panel {
+    margin-block: var(--space-6) var(--space-4);
+}
+
+.field-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-weight: var(--font-weight-semibold);
+}
+
+.form-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.form-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-7);
+}
+
+.form-wide {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+    }
+}
+
+/* 버튼은 기본 왼쪽 정렬이다. */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.buttons-center { justify-content: center; }
+.buttons-end { justify-content: flex-end; }

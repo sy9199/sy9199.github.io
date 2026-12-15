@@ -1,0 +1,11 @@
+/* 토큰으로 지정할 수 없는 컨테이너별 배치만 보정한다. */
+:is(.form-field, .form-grid) .ant-select,
+.form-field .ant-input-number,
+.form-field .ant-picker {
+    width: 100%;
+}
+
+/* 버튼 그룹의 gap과 모달 기본 버튼 여백이 겹치지 않게 한다. */
+.ant-modal-footer.button-group > .ant-btn + .ant-btn {
+    margin-inline-start: 0;
+}
