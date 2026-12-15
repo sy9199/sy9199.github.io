@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Checkbox, Form, Radio } from 'antd'
-import { bindClassNames } from './classNames'
+import { bindClassNames } from '@/utils/classNames'
 import styles from './Benefit.module.css'
 
 const cx = bindClassNames(styles)

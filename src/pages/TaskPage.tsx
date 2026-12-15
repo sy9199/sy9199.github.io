@@ -23,9 +23,13 @@ type Task = {
 const taskKey = ['tasks']
 const sampleTasks: Task[] = [
   { id: 'benefits', title: '급여 등록/수정', status: '진행 중', createdAt: '2026-12-15', path: '/benefits' },
-  { id: 'sample-1', title: '공통 레이아웃 구성', status: '완료', createdAt: '2026-12-09' },
-  { id: 'sample-2', title: '작업 목록 화면 검토', status: '진행 중', createdAt: '2026-12-10' },
-  { id: 'sample-3', title: '입력 폼 접근성 확인', status: '대기', createdAt: '2026-12-11' },
+  { id: 'member-signup', title: '회원가입', status: '완료', createdAt: '2026-12-15', path: '/members/signup' },
+  { id: 'members', title: '회원 목록', status: '완료', createdAt: '2026-12-15', path: '/members' },
+  { id: 'members-list2', title: '회원 목록 2', status: '완료', createdAt: '2026-12-15', path: '/members/list2' },
+  { id: 'members-manage', title: '회원 관리', status: '완료', createdAt: '2026-12-15', path: '/members/manage' },
+//   { id: 'sample-1', title: '공통 레이아웃 구성', status: '완료', createdAt: '2026-12-09' },
+//   { id: 'sample-2', title: '작업 목록 화면 검토', status: '진행 중', createdAt: '2026-12-10' },
+//   { id: 'sample-3', title: '입력 폼 접근성 확인', status: '대기', createdAt: '2026-12-11' },
 ]
 const statusColors = { 대기: 'default', '진행 중': 'processing', 완료: 'success' }
 

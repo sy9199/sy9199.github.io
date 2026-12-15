@@ -185,6 +185,7 @@ const lessons: TypeTopic[] = [
       ['SelectProps', 'SelectProps<number>["options"]로 숫자 선택 필드의 목록 타입을 참조합니다. 항목 모양도 고정하려면 두 번째 인수에 { value: number, label: string }을 넣으세요.'],
       ['Radio와 Checkbox', 'RadioChangeEvent.target.value는 범위가 넓어 선택 코드 검사 후 사용합니다. CheckboxChangeEvent.target.checked는 boolean이고 Checkbox.Group은 값 배열을 직접 전달합니다.'],
       ['Form<Values>', '제출 데이터의 title을 string으로 추론합니다. 실제 필수값은 Form.Item의 rules로 별도 검사합니다.'],
+      ['Table<Member>', '회원 관리에서 Member는 한 행의 타입입니다. TableColumnsType<Member>를 사용하면 render의 두 번째 인자가 Member로 추론됩니다. TableProps<Member>["rowSelection"]은 같은 행 타입을 사용하는 선택 설정의 타입을 가져옵니다.'],
     ],
     links: [
       ['Ant Design TypeScript', 'https://ant.design/docs/blog/type-util/'],

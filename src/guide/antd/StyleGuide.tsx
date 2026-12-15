@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Lesson } from '../shared/Lesson'
 
 export function StyleGuide() {
@@ -26,6 +27,12 @@ export function StyleGuide() {
               <li>독립된 <code>button-group</code>은 왼쪽 정렬입니다. 가운데는 <code>buttons-center</code>, 오른쪽은 <code>buttons-end</code>를 함께 지정합니다.</li>
               <li>등록 폼은 <code>form-grid</code>와 전체 폭 행인 <code>form-wide</code>를 조합합니다. 650px 이하에서는 한 열로 바뀝니다.</li>
             </ul>
+            <p>
+              <Link to="/members/manage">회원 관리</Link>에서 기본 Table의 상태 필터와 검색 폼을 붙인 표를 비교하세요.
+              <code> rowSelection.type</code>을 checkbox 또는 radio로 설정하면 왼쪽에 선택 열이 생깁니다.
+              <code> rowKey</code>에는 정렬 후에도 변하지 않는 고유 값을 사용합니다. 머리글 체크박스는 현재 페이지에 적용됩니다.
+              별도 패키지가 필요한 ProTable은 세 번째 탭에 복사용 코드로 제공합니다.
+            </p>
           </>,
           demos: [['Dashboard', '작업 조회와 정렬', '작업 이름에 급여를 입력하고 조회하세요. 이름순 정렬과 초기화를 실행한 뒤 화면 폭을 줄여 검색 조건과 버튼의 줄바꿈을 확인하세요.']],
         },
@@ -41,6 +48,8 @@ export function StyleGuide() {
       links={[
         ['Input 구조', 'https://ant.design/components/input/'],
         ['Select 구조', 'https://ant.design/components/select/'],
+        ['Table 행 선택과 필터', 'https://ant.design/components/table/'],
+        ['ProTable 검색 폼과 툴바', 'https://procomponents.ant.design/en-US/components/table/'],
         ['스타일 호환성', 'https://ant.design/docs/react/compatible-style/'],
       ]}
     />

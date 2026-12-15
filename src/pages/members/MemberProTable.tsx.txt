@@ -1,0 +1,92 @@
+import { ProTable, type ProColumns } from '@ant-design/pro-components'
+import { Button, Segmented } from 'antd'
+import { useState, type Key } from 'react'
+import { useMembers, type Member } from './members'
+
+// 검색 폼에서만 사용하는 검색어와 회원 상태를 정의한다.
+type MemberSearch = { keyword?: string, status?: Member['status'] }
+
+const columns: ProColumns<Member>[] = [
+    {
+        title: '검색어',
+        dataIndex: 'keyword',
+        hideInTable: true,
+        fieldProps: { placeholder: '이름 또는 이메일' },
+    },
+    { title: '이름', dataIndex: 'name', hideInSearch: true },
+    { title: '이메일', dataIndex: 'email', hideInSearch: true },
+    {
+        title: '회원 상태',
+        dataIndex: 'status',
+        valueType: 'select',
+        valueEnum: {
+            활동: { text: '활동', status: 'Success' },
+            휴면: { text: '휴면', status: 'Default' },
+        },
+    },
+    { title: '휴대전화', dataIndex: 'phone', hideInSearch: true },
+    { title: '가입일', dataIndex: 'joinedAt', valueType: 'date', hideInSearch: true },
+]
+
+export default function MemberProTable() {
+    const { members } = useMembers()
+    const [query, setQuery] = useState<MemberSearch>({})
+    const [mode, setMode] = useState<'checkbox' | 'radio'>('checkbox')
+    const [selectedKeys, setSelectedKeys] = useState<Key[]>([])
+    const [page, setPage] = useState(1)
+
+    function search(values: MemberSearch) {
+        setQuery(values)
+        setSelectedKeys([])
+        setPage(1)
+    }
+
+    // API 없이 dataSource를 사용할 때는 검색 조건을 직접 적용한다.
+    const keyword = query.keyword?.trim().toLowerCase() ?? ''
+    const results = members.filter(member =>
+        (!query.status || query.status === member.status)
+        && (member.name.toLowerCase().includes(keyword) || member.email.includes(keyword)))
+
+    return (
+        <ProTable<Member, MemberSearch>
+            rowKey="email"
+            headerTitle="회원 관리"
+            columns={columns}
+            dataSource={results}
+            search={{ labelWidth: 'auto' }}
+            onSubmit={search}
+            onReset={() => search({})}
+            options={{ reload: false, density: true, setting: true }}
+            scroll={{ x: 760 }}
+            pagination={{ current: page, pageSize: 6, showSizeChanger: false, onChange: setPage }}
+            rowSelection={{
+                type: mode,
+                fixed: true,
+                selectedRowKeys: selectedKeys,
+                onChange: setSelectedKeys,
+                getCheckboxProps: member => ({
+                    name: 'selected-member',
+                    'aria-label': member.name + ' (' + member.email + ') 선택',
+                }),
+            }}
+            toolBarRender={() => [
+                <Segmented<'checkbox' | 'radio'>
+                    key="mode"
+                    aria-label="행 선택 방식"
+                    value={mode}
+                    options={[
+                        { label: '다중 선택', value: 'checkbox' },
+                        { label: '단일 선택', value: 'radio' },
+                    ]}
+                    onChange={value => {
+                        setMode(value)
+                        setSelectedKeys([])
+                    }}
+                />,
+                <Button key="clear" disabled={!selectedKeys.length} onClick={() => setSelectedKeys([])}>
+                    선택 해제
+                </Button>,
+            ]}
+        />
+    )
+}

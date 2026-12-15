@@ -2,6 +2,10 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from '@/components/AppLayout'
 import { BenefitPage } from '@/pages/benefits/BenefitPage'
+import { MemberListPage } from '@/pages/members/MemberListPage'
+import { MemberListPage2 } from '@/pages/members/MemberListPage2'
+import { MemberManagementPage } from '@/pages/members/MemberManagementPage'
+import { MemberSignupPage } from '@/pages/members/MemberSignupPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { TaskPage } from '@/pages/TaskPage'
 
@@ -13,6 +17,10 @@ export default function AppRoutes() {
       <Route element={<AppLayout />}>
         <Route index element={<TaskPage />} />
         <Route path="benefits" element={<BenefitPage />} />
+        <Route path="members" element={<MemberListPage />} />
+        <Route path="members/list2" element={<MemberListPage2 />} />
+        <Route path="members/manage" element={<MemberManagementPage />} />
+        <Route path="members/signup" element={<MemberSignupPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route

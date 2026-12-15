@@ -1,0 +1,57 @@
+.signup {
+    max-width: 46rem;
+    margin-inline: auto;
+}
+
+.signup .sectionTitle {
+    margin: 0;
+    color: var(--color-heading);
+    font-size: 18px;
+}
+
+.actions {
+    margin-block-start: var(--space-7);
+}
+
+.search > .keyword {
+    flex-grow: 2;
+}
+
+.count {
+    color: var(--color-brand);
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+}
+
+.identity .avatar {
+    flex-shrink: 0;
+    color: var(--color-brand);
+    background: #edf3ff;
+    font-weight: var(--font-weight-semibold);
+}
+
+.identity .dormant {
+    color: var(--color-muted);
+    background: var(--color-background);
+}
+
+.email {
+    color: var(--color-muted);
+    font-size: var(--font-size-label);
+}
+
+.source {
+    max-height: 60vh;
+    overflow: auto;
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--color-heading);
+    color: var(--color-surface);
+    font-size: var(--font-size-label);
+    line-height: 1.65;
+}

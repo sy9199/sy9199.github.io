@@ -6,7 +6,7 @@ import directExample from './style-comparison/DirectBenefit.tsx?raw'
 import Benefit from './style-comparison/Benefit'
 import moduleExample from './style-comparison/Benefit.tsx?raw'
 import moduleCss from './style-comparison/Benefit.module.css?raw'
-import classNames from './style-comparison/classNames.ts?raw'
+import classNames from '@/utils/classNames.ts?raw'
 import styledExample from './style-comparison/Benefit.tsx.txt?raw'
 import styledSheet from './style-comparison/Benefit.styles.ts.txt?raw'
 
@@ -87,13 +87,13 @@ export function StyleComparisonGuide() {
                 <p>
                     파일 상단에서 <code>const cx = bindClassNames(styles)</code>를 한 번 선언합니다.
                     함수가 공백으로 나눈 각 이름을 CSS Module에서 찾고, 정의된 이름만 변환합니다.
-                    예제 아래 세 파일을 같은 폴더에 두면 현재 프로젝트에서 실행할 수 있습니다.
+                    예제의 TSX와 CSS를 같은 폴더에 두고 프로젝트의 공통 유틸을 가져오면 됩니다.
                 </p>
                 <Example title="급여구분 · 클래스 변환 실습" code={moduleExample}
                     description="두 체크박스를 각각 켜고 끄면서 적용된 클래스명을 확인하세요. 입력 잠금은 점선 표시와 Radio.Group의 disabled를 함께 바꿉니다."
                     files={[
                         { name: 'Benefit.module.css', code: moduleCss },
-                        { name: 'classNames.ts', code: classNames },
+                        { name: 'src/utils/classNames.ts', code: classNames },
                     ]}>
                     <Benefit />
                 </Example>
@@ -107,9 +107,9 @@ export function StyleComparisonGuide() {
                 <p>
                     <code>ClassValue</code>는 문자열, 클래스별 참·거짓을 담은 <code>Record&lt;string, boolean&gt;</code>과
                     생략 가능한 값을 허용합니다. 이 함수는 예제에 필요한 입력만 지원하며 배열과 중첩 객체를 받지 않습니다.
-                    공통화하기로 결정하면 <code>src/utils/classNames.ts</code>로 옮기고 아래처럼 가져올 수 있습니다.
+                    <Link to="/members/signup">회원가입</Link>과 <Link to="/members">회원 목록</Link>도 같은 유틸을 사용합니다.
                 </p>
-                <CodeBlock language="도입 시 · Benefit.tsx" code={`import styles from './Benefit.module.css'
+                <CodeBlock language="Benefit.tsx" code={`import styles from './Benefit.module.css'
 import { bindClassNames } from '@/utils/classNames'
 
 const cx = bindClassNames(styles)`} />
