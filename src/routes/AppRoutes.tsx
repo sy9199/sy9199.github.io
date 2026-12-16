@@ -1,36 +1,25 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { AppLayout } from '@/components/AppLayout'
-import { BenefitPage } from '@/pages/benefits/BenefitPage'
-import { MemberListPage } from '@/pages/members/MemberListPage'
-import { MemberListPage2 } from '@/pages/members/MemberListPage2'
-import { MemberManagementPage } from '@/pages/members/MemberManagementPage'
-import { MemberSignupPage } from '@/pages/members/MemberSignupPage'
+import { MainLayout } from '@/components/layout/MainLayout'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { TaskPage } from '@/pages/TaskPage'
+import { workspacePages } from './workspace'
 
 const GuideRoutes = lazy(() => import('@/guide/GuideRoutes'))
 
 export default function AppRoutes() {
-  return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<TaskPage />} />
-        <Route path="benefits" element={<BenefitPage />} />
-        <Route path="members" element={<MemberListPage />} />
-        <Route path="members/list2" element={<MemberListPage2 />} />
-        <Route path="members/manage" element={<MemberManagementPage />} />
-        <Route path="members/signup" element={<MemberSignupPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-      <Route
-        path="/guide/*"
-        element={
-          <Suspense fallback={<p role="status">가이드를 불러오는 중입니다.</p>}>
-            <GuideRoutes />
-          </Suspense>
-        }
-      />
-    </Routes>
-  )
+    return (
+        <Routes>
+            <Route element={<MainLayout />}>
+                {workspacePages.map(({ path, Component }) => (
+                    <Route key={path} path={path} element={<Component />} />
+                ))}
+            </Route>
+            <Route path="/guide/*" element={
+                <Suspense fallback={<p role="status">가이드를 불러오는 중입니다.</p>}>
+                    <GuideRoutes />
+                </Suspense>
+            } />
+            <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+    )
 }

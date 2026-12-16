@@ -21,6 +21,7 @@ export function StyleGuide() {
             <p>아래 예제는 main.tsx에서 불러온 common.css를 사용합니다. 새 페이지에 코드를 복사한 뒤 제목 단계와 데이터만 화면에 맞게 바꿔 보세요. 가이드 안에서는 h4를 쓰고 독립 화면에서는 <code>{'level={1}'}</code>로 h1을 만듭니다.</p>
             <ul>
               <li><code>content-area</code> 안에 제목, 검색 폼, 표 상단 도구와 표를 순서대로 놓습니다.</li>
+              <li><Link to="/">평가 및 관리</Link>처럼 업무 화면에서 표 본문만 스크롤하려면 루트에 <code>list-page</code>를 추가하고 Table에 <code>fill-table</code>과 <code>{"scroll={{ x: 960, y: '100%' }}"}</code>를 지정합니다. x는 열 구성에 맞춰 조절하세요. 가이드 안에서는 예제의 자연 높이를 유지합니다.</li>
               <li><code>page-heading</code> 안에 <code>page-title</code>과 필요한 버튼을 놓습니다. 보조 설명은 <code>page-description</code>을 사용합니다.</li>
               <li><code>search-area</code>의 각 조건을 <code>form-field</code>로 감싸고 <code>field-label</code>의 htmlFor와 입력 id를 연결합니다.</li>
               <li><code>table-toolbar</code>에는 건수와 <code>button-group</code>을 넣습니다. 검색 폼과 표 상단에서는 버튼 묶음이 오른쪽에 놓입니다.</li>

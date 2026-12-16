@@ -27,7 +27,7 @@ export default function Dashboard() {
     }
 
     return (
-        <div className="content-area">
+        <div className="content-area list-page">
             <div className="page-heading">
                 <Typography.Title level={4} className="page-title">작업 조회</Typography.Title>
             </div>
@@ -69,7 +69,8 @@ export default function Dashboard() {
             <Table
                 rowKey="id"
                 pagination={false}
-                scroll={{ x: 280 }}
+                className="fill-table"
+                scroll={{ x: 280, y: '100%' }}
                 columns={[
                     { title: '작업 이름', dataIndex: 'title' },
                     { title: '진행 상태', dataIndex: 'status', width: 120 },

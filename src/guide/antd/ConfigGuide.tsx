@@ -1,3 +1,5 @@
+import themeSource from '@/theme/antdTheme.ts?raw'
+import { CodeBlock } from '../shared/GuideUI'
 import { Lesson } from '../shared/Lesson'
 
 export function ConfigGuide() {
@@ -7,7 +9,19 @@ export function ConfigGuide() {
       sections={[
         {
           id: 'usage', label: '전역과 하위 영역',
-          body: <p>앱 전체에 적용할 때는 main.tsx처럼 라우터 위에서 ConfigProvider로 감쌉니다. 아래처럼 특정 화면을 한 번 더 감싸면 그 하위에서만 설정이 바뀝니다. 일반 HTML 요소에는 componentSize가 적용되지 않습니다.</p>,
+          body: <>
+            <p>업무 화면과 가이드는 <code>src/theme/antdTheme.ts</code>의 공통 테마를 사용합니다.
+              <code> src/main.tsx</code>에서 라우터를 <code>{'<ConfigProvider locale={koKR} theme={antdTheme}>'}</code>로 한 번 감쌉니다.</p>
+            <div className="example">
+              <details>
+                <summary>프로젝트 공통 테마 · antdTheme.ts</summary>
+                <CodeBlock language="TypeScript" code={themeSource} />
+              </details>
+            </div>
+            <p>한 화면의 배치나 너비는 CSS Modules와 <code>cx()</code>로 조정합니다.
+              급여 등록 폼처럼 여러 입력란에 다른 높이를 적용할 때는 해당 영역에만 하위 ConfigProvider를 둡니다.
+              일반 HTML 요소에는 componentSize가 적용되지 않습니다.</p>
+          </>,
           demos: [['Locale', '언어와 크기 전환', '페이지 이동 안내의 언어를 바꾸세요. 같은 영역 안에서도 개별 size가 componentSize보다 먼저 적용됩니다.']],
         },
         {

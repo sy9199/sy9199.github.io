@@ -1,5 +1,7 @@
+import { useTabState } from '@/components/layout/useTabState'
 import { ArrowLeftOutlined, UserAddOutlined } from '@ant-design/icons'
 import { Button, Card, ConfigProvider, Divider, Form, Input, Typography } from 'antd'
+import { useLayoutEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ConsentCheckbox } from '@/components/common/Checkbox/ConsentCheckbox'
 import { FormattedInput } from '@/components/common/Input/FormattedInput'
@@ -26,10 +28,17 @@ function PhoneField({ value = '', onChange, ...props }: { value?: string, onChan
 
 export function MemberSignupPage() {
     const navigate = useNavigate()
+    // 비밀번호와 동의는 탭을 바꿀 때 보관하지 않는다.
+    const [draft, setDraft] = useTabState<Partial<Pick<SignupValues, 'name' | 'email' | 'phone'>>>('draft', {})
+    const [form] = Form.useForm<SignupValues>()
     const { members, addMember } = useMembers()
+
+    const [initialDraft] = useState(draft)
+    useLayoutEffect(() => form.setFieldsValue(initialDraft), [form, initialDraft])
 
     function signup({ name, email, phone }: SignupValues) {
         addMember({ name, email, phone })
+        setDraft({})
         navigate('/members', { replace: true })
         window.scrollTo(0, 0)
     }
@@ -47,6 +56,9 @@ export function MemberSignupPage() {
                 <Card>
                     <Form<SignupValues> name="signup" layout="vertical" onFinish={signup}
                         initialValues={{ consent: false }}
+                        form={form}
+                        onValuesChange={(_, { name, email, phone }) => setDraft({ name, email, phone })}
+                        onReset={() => setDraft({})}
                         scrollToFirstError={{ focus: true }} noValidate>
                         <div className="form-grid">
                             <div className="form-wide">

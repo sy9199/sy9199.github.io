@@ -1,8 +1,8 @@
+import { useTabState } from '@/components/layout/useTabState'
 import { ReloadOutlined, SearchOutlined, UserAddOutlined } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { Avatar, Badge, Button, Input, Select, Table, Typography, type TableColumnsType } from 'antd'
 import dayjs from 'dayjs'
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { bindClassNames } from '@/utils/classNames'
 import styles from './Member.module.css'
@@ -84,17 +84,17 @@ export function MemberListPage2() {
         gcTime: Infinity,
     })
 
-    const [keyword, setKeyword] = useState('')
-    const [status, setStatus] = useState<Member['status'] | ''>('')
+    const [keyword, setKeyword] = useTabState('keyword', '')
+    const [status, setStatus] = useTabState<Member['status'] | ''>('status', '')
     // 조회를 눌렀을 때만 입력 중인 조건을 목록에 반영한다.
-    const [query, setQuery] = useState({ keyword: '', status: '' })
-    const [page, setPage] = useState(1)
+    const [query, setQuery] = useTabState('query', { keyword: '', status: '' })
+    const [page, setPage] = useTabState('page', 1)
     const results = members.filter(member =>
         (!query.status || member.status === query.status)
         && (member.name.toLowerCase().includes(query.keyword) || member.email.includes(query.keyword)))
 
     return (
-        <div className="content-area">
+        <div className="content-area list-page">
             <div className="page-heading">
                 <Typography.Title level={1} className="page-title">회원 목록 2</Typography.Title>
                 <Button type="primary" icon={<UserAddOutlined />} onClick={() => navigate('/members/signup')}>
@@ -138,11 +138,11 @@ export function MemberListPage2() {
                 <output>총 <strong className={cx('count')}>{results.length}</strong>명</output>
                 <Typography.Text type="secondary">새로고침하면 샘플 회원만 남습니다.</Typography.Text>
             </div>
-            <Table<Member>
+            <Table<Member> className="fill-table"
                 rowKey="email"
                 columns={columns}
                 dataSource={results}
-                scroll={{ x: 800 }}
+                scroll={{ x: 800, y: '100%' }}
                 tableLayout="fixed"
                 pagination={{ current: page, pageSize: 8, showSizeChanger: false, onChange: setPage }}
                 locale={{ emptyText: '검색 조건에 맞는 회원이 없습니다.' }}

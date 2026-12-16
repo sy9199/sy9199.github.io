@@ -44,6 +44,20 @@ import { ConsentCheckbox } from '@/components/common/Checkbox/ConsentCheckbox'
 
 원본 Props는 `interface extends`로 상속한다. 충돌하는 속성만 `Omit`으로 빼고 변경 이유를 가이드에 적는다. 추가한 속성은 구조 분해해 DOM으로 흘러가지 않게 한다. 나머지 Props와 ref는 원본에 전달하고, 기존 이벤트를 감쌀 때 원래 콜백도 호출한다.
 
+## 커스텀 SVG 아이콘
+
+[Icon 가이드](http://localhost:5173/guide/components/icon)에서 샘플과 소스를 확인한다. 기본 크기는 16px이다. 선과 면은 `currentColor`를 사용하므로 부모 또는 아이콘의 CSS `color`를 변경한다. 아이콘만 있는 버튼은 버튼에 동작을 설명하는 이름을 제공한다.
+
+```tsx
+import { Button } from 'antd'
+import { Icon } from '@/components/common/Icon/Icon'
+
+<Button icon={<Icon name="search" />}>조회</Button>
+<Button aria-label="회원 목록 탭 닫기" icon={<Icon name="close" size={14} />} />
+```
+
+[스프라이트](../src/components/common/Icon/sprite.svg)에 고유한 id와 viewBox가 있는 symbol을 추가하고 [Icon.tsx](../src/components/common/Icon/Icon.tsx)의 `iconNames`에도 같은 이름을 등록한다. Vite가 `?no-inline`으로 별도 SVG 파일을 출력하므로 배포 시 앱과 같은 출처에서 제공한다.
+
 ## 가이드 수정
 
 - `src/guide/components/*Guide.tsx`의 `sections`와 `rows`는 기본 사용법과 원본 API다. `extension`에는 추가한 기능, 상속 범위, 부모가 할 일과 변경된 Props를 기록한다.

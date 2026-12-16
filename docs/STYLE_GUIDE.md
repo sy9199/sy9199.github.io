@@ -15,13 +15,21 @@
 | [common.css](../src/styles/common.css) | 페이지 안의 제목, 검색, 입력 폼, 표 상단과 버튼 정렬을 담당한다. |
 | [antd.css](../src/styles/antd.css) | 토큰으로 표현하기 어려운 공통 배치만 보정한다. 입력 영역의 Select 폭과 모달 버튼의 중복 여백이 해당한다. |
 
-[AppLayout](../src/components/AppLayout.tsx)이 `site-header`, `page-width`, `page-content`와 main 요소를 제공한다. 업무 페이지는 제목부터 작성한다. 왼쪽 메뉴가 있는 레이아웃은 [GuideLayout](../src/guide/layouts/GuideLayout.tsx)처럼 `layout-with-lnb` 아래에 `site-lnb`와 본문을 나란히 둔다. 1050px 이하에서는 고정 메뉴가 숨겨지므로 모바일 메뉴 열기와 닫기, 포커스 복귀를 함께 제공한다.
+## 업무 레이아웃과 페이지 등록
+
+[MainLayout](../src/components/layout/MainLayout.tsx)이 Header, Sidebar, WorkspaceTabs와 본문 `main.page-content`를 제공한다. 전체 폭을 사용하고 높이는 `100dvh`, 최소 높이는 800px이다. 768px 미만에서는 헤더의 메뉴 버튼으로 Drawer를 연다. 탭 위치를 하단으로 옮길 때는 `workspace-body` 안에서 `WorkspaceTabs`를 `main` 뒤에 배치한다. [개발 가이드](../src/guide/layouts/GuideLayout.tsx)는 별도 레이아웃을 유지한다.
+
+1. [업무 메뉴](../src/routes/workspace.ts)의 `menu`에 1뎁스, 그 안의 `children`에 2뎁스를 등록한다. 두 단계 모두 링크와 아코디언을 섞을 수 있다. 링크는 `path`, `label`, `Component`를 지정하고, 아코디언은 `id`, `label`, `children`을 지정한다. 아코디언은 `defaultOpen: true`로 처음부터 펼칠 수 있다. 경로와 메뉴 ID는 각각 중복되지 않게 작성한다.
+2. 공통 클래스만으로 충분하면 바로 `className="list-page"`를 쓴다. 화면 전용 규칙이 필요하면 [평가 및 관리](../src/pages/evaluations/EvaluationPage.tsx)처럼 CSS Module에 작성하고 `const cx = bindClassNames(styles)`로 연결한다. `cx('list-page evaluation')`에서 전역 클래스는 그대로 유지되고 모듈의 `evaluation`만 변환된다.
+3. 열린 탭 사이에서 보존할 입력값은 [useTabState](../src/components/layout/useTabState.ts)를 가져와 `const [keyword, setKeyword] = useTabState('keyword', '')`처럼 선언한다. 한 페이지에서 상태별 키와 값의 타입을 일관되게 유지한다. 활성 화면만 마운트되며 탭을 닫거나 새로고침하면 해당 입력값은 사라진다. 비밀번호 등 민감한 값은 보관하지 않는다.
 
 ## 공통 클래스 조합
 
 | 클래스 | 사용 방법 |
 | --- | --- |
 | `content-area` | 제목, 검색 폼, 표 상단, 표 등을 한 열에 배치하고 세로 간격을 준다. |
+| `list-page` + `fill-table` | 목록 루트에 `list-page`, Ant Design Table에 `fill-table`과 `scroll={{ x: 960, y: '100%' }}`를 적용한다. 표 본문이 남은 높이를 사용하며 열 너비에 맞춰 x를 조정한다. |
+| `list-tabs` | [회원 관리](../src/pages/members/MemberManagementPage.tsx)처럼 목록을 감싸는 Ant Design Tabs에 적용해 활성 패널 안의 표까지 높이를 전달한다. |
 | `page-heading` + `page-title` | 제목과 우측 작업 버튼을 한 줄에 둔다. 폭이 부족하면 줄을 바꾼다. 제목만 사용할 때는 `page-title`을 단독으로 사용해 Typography의 기본 크기를 유지할 수도 있다. |
 | `page-description` | 제목 아래 설명 또는 표 아래 안내 문구에 쓴다. 자체 여백이 있어 `content-area`에서는 관련 요소와 한 묶음으로 넣는다. |
 | `search-area` | 검색 form에 적용한다. 각 조건과 버튼 묶음을 바로 아래에 놓으면 공간에 따라 줄바꿈된다. |
@@ -48,7 +56,7 @@ export default function TaskList() {
     const results = rows.filter(row => row.title.includes(query))
 
     return (
-        <div className="content-area">
+        <div className="content-area list-page">
             <div className="page-heading">
                 <Typography.Title level={1} className="page-title">작업 조회</Typography.Title>
             </div>
@@ -71,7 +79,8 @@ export default function TaskList() {
                     <Button onClick={() => { setKeyword(''); setQuery('') }}>전체 보기</Button>
                 </div>
             </div>
-            <Table rowKey="id" dataSource={results} pagination={false}
+            <Table className="fill-table" scroll={{ x: 280, y: '100%' }}
+                rowKey="id" dataSource={results} pagination={false}
                 columns={[{ title: '작업 이름', dataIndex: 'title' }]} />
         </div>
     )
@@ -102,6 +111,6 @@ export default function TaskList() {
 ## 공통 스타일을 확장할 때
 
 1. 기존 클래스와 변수를 먼저 찾는다. 같은 구조가 반복되면 `common.css`의 클래스로 공유한다. 전역 클래스는 `table-toolbar`처럼 역할이 드러나는 kebab-case를 사용한다.
-2. Ant Design의 기본 색상과 크기는 `ConfigProvider`의 `theme.token`, 컴포넌트별 값은 `theme.components`에서 설정한다. 한 폼에만 필요한 값은 급여 폼처럼 하위 ConfigProvider로 한정한다. 전역 선택자로 모든 버튼이나 입력을 덮어쓰지 않는다.
+2. [antdTheme.ts](../src/theme/antdTheme.ts)의 `token`에 기본 색상과 크기를, `components`에 버튼과 표 등의 공통값을 둔다. [main.tsx](../src/main.tsx)의 ConfigProvider에서 한 번 적용하면 업무 화면과 가이드가 함께 사용한다. 개별 화면의 배치는 CSS Modules와 `cx()`를 우선하고, 한 영역의 토큰만 바꿀 때는 급여 폼처럼 하위 ConfigProvider로 한정한다. 전역 선택자로 모든 버튼이나 입력을 덮어쓰지 않는다.
 3. 디자인만 변경할 때는 `antd`에서 직접 가져온 컴포넌트에 `classNames`와 `styles`를 적용한다. 자체 컴포넌트 내부 또는 개별 화면에만 필요한 차이가 있으면 해당 폴더에 `*.module.css`를 추가한다. 클래스는 `styles.dialogTitle`처럼 camelCase로 작성한다. [Select 스타일 예제](http://localhost:5173/guide/components/select#styling)에서 공통 입력 폭과 팝업 전용 CSS를 비교할 수 있다.
 4. BEM은 강제하지 않는다. SCSS나 추가 CSS 라이브러리는 사용하지 않는다. 공통 규칙을 변경하면 실행 예제와 이 문서를 함께 검토하고 기존 화면, 좁은 화면, 키보드 이동과 포커스를 확인한다.

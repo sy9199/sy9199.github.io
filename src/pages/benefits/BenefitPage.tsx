@@ -1,6 +1,7 @@
 import { PlusOutlined } from '@ant-design/icons'
 import { Button, Modal, Table, Typography } from 'antd'
-import { useRef, useState } from 'react'
+import { useTabState } from '@/components/layout/useTabState'
+import { useRef } from 'react'
 import { BenefitForm, type BenefitValues } from './BenefitForm'
 import styles from './Benefit.module.css'
 
@@ -23,11 +24,11 @@ const defaults: BenefitValues = {
 type Benefit = BenefitValues & { id: number }
 
 export function BenefitPage() {
-    const [items, setItems] = useState<Benefit[]>([
+    const [items, setItems] = useTabState<Benefit[]>('items', [
         { ...defaults, id: 1, name: '기본 퇴직급여' },
     ])
-    const [open, setOpen] = useState(true)
-    const [editing, setEditing] = useState<Benefit | null>(null)
+    const [open, setOpen] = useTabState('open', true)
+    const [editing, setEditing] = useTabState<Benefit | null>('editing', null)
     const registerButton = useRef<HTMLButtonElement>(null)
 
     function showForm(item: Benefit | null) {
@@ -45,7 +46,6 @@ export function BenefitPage() {
 
     return (
         <>
-            <title>급여 등록/수정 | 작업 보드</title>
             <div className="page-heading">
                 <Typography.Title level={1} className="page-title">급여설계</Typography.Title>
                 <Button ref={registerButton} type="primary" icon={<PlusOutlined />} onClick={() => showForm(null)}>
@@ -53,11 +53,11 @@ export function BenefitPage() {
                 </Button>
             </div>
             <p className="page-description">{plan.name} · {plan.number}</p>
-            <Table<Benefit>
+            <Table<Benefit> className="fill-table"
                 rowKey="id"
                 dataSource={items}
                 pagination={false}
-                scroll={{ x: 700 }}
+                scroll={{ x: 700, y: '100%' }}
                 onRow={item => ({ onDoubleClick: () => showForm(item) })}
                 columns={[
                     { title: '이름', dataIndex: 'name' },
@@ -74,7 +74,7 @@ export function BenefitPage() {
                 ]}
             />
             <Typography.Paragraph type="secondary" className="page-description">
-                행을 더블클릭하거나 수정 버튼을 누르세요. 예시 데이터는 화면을 나가면 초기화됩니다.
+                행을 더블클릭하거나 수정 버튼을 누르세요. 예시 데이터는 탭을 닫으면 초기화됩니다.
             </Typography.Paragraph>
             <Modal
                 open={open}

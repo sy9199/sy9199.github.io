@@ -12,6 +12,7 @@ import '@/styles/layout.css'
 import '@/styles/common.css'
 import '@/styles/antd.css'
 import AppRoutes from '@/routes/AppRoutes'
+import { antdTheme } from '@/theme/antdTheme'
 
 const queryClient = new QueryClient()
 const root = document.getElementById('root')
@@ -22,15 +23,7 @@ if (!root) {
 
 createRoot(root).render(
     <StrictMode>
-        <ConfigProvider
-            locale={koKR}
-            theme={{
-                token: {
-                    colorPrimary: '#2858c5',
-                    borderRadius: 8,
-                },
-            }}
-        >
+        <ConfigProvider locale={koKR} theme={antdTheme}>
             <QueryClientProvider client={queryClient}>
                 <BrowserRouter>
                     <AppRoutes />

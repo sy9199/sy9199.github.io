@@ -1,10 +1,11 @@
+import { useTabState } from '@/components/layout/useTabState'
 import { CheckCircleOutlined, CheckSquareOutlined, ReloadOutlined, SearchOutlined, SettingOutlined } from '@ant-design/icons'
 import {
     Avatar, Badge, Button, ConfigProvider, Dropdown, Form, Input, Segmented, Select, Space, Table, Tabs, Typography,
     type TableColumnsType, type TableProps,
 } from 'antd'
 import dayjs from 'dayjs'
-import { useState, type Key } from 'react'
+import { type Key } from 'react'
 import { bindClassNames } from '@/utils/classNames'
 import { useMembers, type Member } from './members'
 import proTableSource from './MemberProTable.tsx.txt?raw'
@@ -21,12 +22,15 @@ type SelectionMode = 'checkbox' | 'radio'
 type MemberSearch = { keyword?: string, status?: Member['status'] }
 
 function MemberTable({ withSearch = false }: { withSearch?: boolean }) {
+    const prefix = withSearch ? 'search-' : 'basic-'
     const { members } = useMembers()
-    const [mode, setMode] = useState<SelectionMode>('checkbox')
-    const [selectedKeys, setSelectedKeys] = useState<Key[]>([])
-    const [visibleColumns, setVisibleColumns] = useState(['phone', 'joinedAt'])
-    const [query, setQuery] = useState<MemberSearch>({})
-    const [page, setPage] = useState(1)
+    const [mode, setMode] = useTabState<SelectionMode>(prefix + 'mode', 'checkbox')
+    const [selectedKeys, setSelectedKeys] = useTabState<Key[]>(prefix + 'keys', [])
+    const [visibleColumns, setVisibleColumns] = useTabState(prefix + 'columns', ['phone', 'joinedAt'])
+    const [query, setQuery] = useTabState<MemberSearch>(prefix + 'query', {})
+    const [page, setPage] = useTabState(prefix + 'page', 1)
+    const [draft, setDraft] = useTabState<MemberSearch>(prefix + 'draft', {})
+    const [filter, setFilter] = useTabState<Member['status'] | null>(prefix + 'status', null)
     const showPhone = visibleColumns.includes('phone')
     const showDate = visibleColumns.includes('joinedAt')
 
@@ -64,6 +68,7 @@ function MemberTable({ withSearch = false }: { withSearch?: boolean }) {
             width: 132,
             filters: withSearch ? undefined : [{ text: '활동', value: '활동' }, { text: '휴면', value: '휴면' }],
             filterMultiple: false,
+            filteredValue: !withSearch && filter ? [filter] : null,
             onFilter: (status, member) => member.status === status,
             render: (_, member) => <Badge status={member.status === '활동' ? 'success' : 'default'} text={member.status} />,
         },
@@ -99,11 +104,18 @@ function MemberTable({ withSearch = false }: { withSearch?: boolean }) {
     }
 
     return (
-        <div className="content-area">
+        <div className="content-area list-page">
             {withSearch && (
                 <ConfigProvider theme={{ components: { Form: { itemMarginBottom: 0 } } }}>
                     <Form<MemberSearch> className={cx('search-area search')} layout="vertical" name="member-search"
-                        role="search" aria-label="회원 검색" onFinish={search} onReset={() => search({})}>
+                        role="search" aria-label="회원 검색" onFinish={search}
+                        initialValues={{ keyword: '', status: undefined }}
+                        fields={[{ name: 'keyword', value: draft.keyword ?? '' }, { name: 'status', value: draft.status }]}
+                        onValuesChange={(_, values) => setDraft(values)}
+                        onReset={() => {
+                            setDraft({})
+                            search({})
+                        }}>
                         <Form.Item className={cx('form-field keyword')} label="검색어" name="keyword">
                             <Input placeholder="이름 또는 이메일" allowClear />
                         </Form.Item>
@@ -153,18 +165,22 @@ function MemberTable({ withSearch = false }: { withSearch?: boolean }) {
                     )}
                 </div>
             </div>
-            <Table<Member>
+            <Table<Member> className="fill-table"
                 rowKey="email"
                 rowSelection={rowSelection}
                 columns={columns}
                 dataSource={results}
                 locale={{ emptyText: '검색 조건에 맞는 회원이 없습니다.' }}
                 tableLayout="fixed"
-                scroll={{ x: 460 + (showPhone ? phoneWidth : 0) + (showDate ? dateWidth : 0) }}
+                scroll={{ y: '100%', x: 460 + (showPhone ? phoneWidth : 0) + (showDate ? dateWidth : 0) }}
                 pagination={{ current: page, pageSize: 6, showSizeChanger: false, showTotal: total => '총 ' + total + '명' }}
-                onChange={(pagination, _filters, _sorter, { action }) => {
+                onChange={(pagination, filters, _sorter, { action }) => {
                     setPage(pagination.current ?? 1)
-                    if (action === 'filter') setSelectedKeys([])
+                    if (action === 'filter') {
+                        const value = filters.status?.[0]
+                        setFilter(value === '활동' || value === '휴면' ? value : null)
+                        setSelectedKeys([])
+                    }
                 }}
             />
         </div>
@@ -189,12 +205,13 @@ function ProTableSource() {
 }
 
 export function MemberManagementPage() {
+    const [active, setActive] = useTabState('mode', 'table')
     return (
-        <div className="content-area">
+        <div className="content-area list-page">
             <div className="page-heading">
                 <Typography.Title level={1} className="page-title">회원 관리</Typography.Title>
             </div>
-            <Tabs
+            <Tabs className="list-tabs" activeKey={active} onChange={setActive}
                 destroyOnHidden
                 items={[
                     { key: 'table', label: '기본 Table', children: <MemberTable /> },

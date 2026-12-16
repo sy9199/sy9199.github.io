@@ -1,3 +1,4 @@
+import { IconGuide } from './IconGuide'
 import { CheckboxGuide } from './CheckboxGuide'
 import { RadioGuide } from './RadioGuide'
 import { TextareaGuide } from './TextareaGuide'
@@ -10,4 +11,5 @@ export const componentTopics = [
   { path: 'textarea', title: 'Textarea', Page: TextareaGuide },
   { path: 'radio', title: 'Radio', Page: RadioGuide },
   { path: 'checkbox', title: 'Checkbox', Page: CheckboxGuide },
+  { path: 'icon', title: 'Icon', Page: IconGuide },
 ]

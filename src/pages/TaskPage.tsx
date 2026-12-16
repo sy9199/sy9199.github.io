@@ -1,17 +1,21 @@
+import { useTabState } from '@/components/layout/useTabState'
 import { PlusOutlined } from '@ant-design/icons'
-import { zodResolver } from '@hookform/resolvers/zod'
+// import { zodResolver } from '@hookform/resolvers/zod'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button, Card, Input, Table, Tag, Typography } from 'antd'
 import dayjs from 'dayjs'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import { z } from 'zod'
+// import { z } from 'zod'
 
-// 입력값과 표에 표시하는 작업의 데이터 구조를 각각 정의한다.
-const taskSchema = z.object({
-  title: z.string().trim().min(1, '작업 이름을 입력해 주세요.').max(60, '60자 이하로 입력해 주세요.'),
-})
-type TaskInput = z.infer<typeof taskSchema>
+// 개발 단계에서 Zod를 연결할 때 아래 스키마와 resolver를 활성화하고 TaskInput을 추론 타입으로 교체한다.
+// const taskSchema = z.object({
+//   title: z.string().trim().min(1, '작업 이름을 입력해 주세요.').max(60, '60자 이하로 입력해 주세요.'),
+// })
+// type TaskInput = z.infer<typeof taskSchema>
+
+// 퍼블리싱 예제에서는 작업 이름만 입력받는다.
+type TaskInput = Pick<Task, 'title'>
 type Task = {
   id: string
   title: string
@@ -34,6 +38,7 @@ const sampleTasks: Task[] = [
 const statusColors = { 대기: 'default', '진행 중': 'processing', 완료: 'success' }
 
 export function TaskPage() {
+  const [draft, setDraft] = useTabState('title', '')
   const queryClient = useQueryClient()
   const { data: tasks } = useQuery({
     queryKey: taskKey,
@@ -43,8 +48,8 @@ export function TaskPage() {
     gcTime: Infinity,
   })
   const { control, handleSubmit, reset } = useForm<TaskInput>({
-    resolver: zodResolver(taskSchema),
-    defaultValues: { title: '' },
+    // resolver: zodResolver(taskSchema),
+    defaultValues: { title: draft },
   })
 
   function addTask({ title }: TaskInput) {
@@ -55,7 +60,8 @@ export function TaskPage() {
       createdAt: dayjs().format('YYYY-MM-DD'),
     }
     queryClient.setQueryData<Task[]>(taskKey, (current = []) => [task, ...current])
-    reset()
+    setDraft('')
+    reset({ title: '' })
   }
 
   return (
@@ -75,6 +81,10 @@ export function TaskPage() {
                 <div className="form-field">
                   <Input
                     {...field}
+                    onChange={event => {
+                      field.onChange(event)
+                      setDraft(event.target.value)
+                    }}
                     id="task-title"
                     placeholder="예: 필터 UI 검토"
                     status={fieldState.invalid ? 'error' : undefined}
@@ -93,11 +103,11 @@ export function TaskPage() {
           </div>
         </form>
       </Card>
-      <Table<Task>
+      <Table<Task> className="fill-table"
         rowKey="id"
         dataSource={tasks}
         pagination={false}
-        scroll={{ x: 460 }}
+        scroll={{ x: 460, y: '100%' }}
         columns={[
           {
             title: '작업',

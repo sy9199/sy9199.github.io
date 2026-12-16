@@ -74,7 +74,7 @@ export function GuideLayout() {
           <Link to="/guide">UI Guide</Link><RightOutlined />
           {current && <>{current.group.title}<RightOutlined /></>}
           <strong>{current?.title ?? (pathname.match(/^\/guide\/?$/i) ? '가이드 홈' : '404')}</strong>
-          <Link to="/">작업 보드 <ArrowUpOutlined rotate={45} /></Link>
+          <Link to="/tasks">작업 보드 <ArrowUpOutlined rotate={45} /></Link>
         </header>
         <main ref={main} key={pathname} id="main" tabIndex={-1}><Outlet /></main>
       </div>

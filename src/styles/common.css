@@ -98,3 +98,16 @@
 
 .buttons-center { justify-content: center; }
 .buttons-end { justify-content: flex-end; }
+
+/* 목록의 조건과 도구는 원래 높이를 유지하고 남는 높이는 표에 배정한다. */
+.page-content .list-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+    min-height: 0;
+    min-width: 0;
+    gap: var(--space-4);
+}
+
+.list-page > * { flex-shrink: 0; }
+.page-content .page-title { font-size: 24px; letter-spacing: -0.04em; }

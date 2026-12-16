@@ -1,0 +1,29 @@
+.gallery {
+    display: grid;
+    gap: 16px;
+}
+
+.samples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.samples li {
+    display: grid;
+    grid-template-rows: 36px auto;
+    place-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    margin: 0;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.blue { color: var(--color-brand); }
+.green { color: #087965; }
