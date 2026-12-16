@@ -36,7 +36,7 @@ npm run build:ipad
 npm run preview:ipad
 ```
 
-미리보기는 Python 3의 `python` 명령으로 `dist-ipad/`를 제공합니다. http://127.0.0.1:8080 에서 확인하세요.
+미리보기는 Python 3의 `python` 명령으로 `dist-ipad/`를 제공합니다. http://127.0.0.1:8080 에서 확인하세요. [마크업](http://127.0.0.1:8080/markup)과 [폼 예시](http://127.0.0.1:8080/markup/form)도 직접 열거나 새로고침할 수 있습니다.
 
 ## 검증과 빌드 미리보기
 
