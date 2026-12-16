@@ -13,6 +13,31 @@ npm run dev
 
 로컬에서는 http://localhost:5173 을 엽니다. GitHub Codespaces에서는 개발 컨테이너가 `npm ci`를 실행합니다. 개발 서버를 실행한 뒤 **포트** 탭에서 5173 포트의 미리보기를 열 수 있습니다.
 
+## iPad에서 실행
+
+iPad 터미널에서 프로젝트 루트로 이동한 뒤 처음 한 번만 실행합니다.
+
+```sh
+npm run setup:ipad
+```
+
+이 명령은 `--ignore-scripts` 옵션으로 설치 스크립트를 건너뛰고 Webpack 관련 패키지를 개발 의존성에 추가합니다. 실행하면 `package.json`과 `package-lock.json`이 변경될 수 있습니다.
+
+개발할 때는 아래 명령을 실행하고 http://127.0.0.1:5173 을 엽니다.
+
+```sh
+npm run dev:ipad
+```
+
+빌드 결과를 확인하려면 개발 서버를 Ctrl+C로 종료한 뒤 아래 두 명령을 순서대로 실행합니다.
+
+```sh
+npm run build:ipad
+npm run preview:ipad
+```
+
+미리보기는 Python 3의 `python` 명령으로 `dist-ipad/`를 제공합니다. http://127.0.0.1:8080 에서 확인하세요.
+
 ## 검증과 빌드 미리보기
 
 ```sh

@@ -10,11 +10,28 @@ import { useRef, useState, type Key } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTabState } from '@/components/layout/useTabState'
 import { bindClassNames } from '@/utils/classNames'
-import { downloadRows, kinds, plans, useEvaluations, type Evaluation } from './evaluations'
+import { downloadRows, kinds, plans, statuses, useEvaluations, type Evaluation } from './evaluations'
 import { EvaluationSearch, emptyCriteria, matches } from './EvaluationSearch'
 import styles from './Evaluation.module.css'
 
 const cx = bindClassNames(styles)
+
+// 평가 목록 임시 데이터 (API 연동 시 교체)
+const sampleEvaluations: Evaluation[] = Array.from({ length: 127 }, (_, index) => {
+    const month = dayjs('2026-12-01').subtract(Math.floor(index / plans.length), 'month')
+    const kind = kinds[(index + month.month() + 1) % kinds.length]
+    return {
+        ...plans[index % plans.length],
+        id: 127 - index,
+        name: month.format('YY.MM') + ' ' + kind,
+        baseDate: month.endOf('month').format('YYYY-MM-DD'),
+        created: month.date(15 - index % plans.length).format('YYYY-MM-DD'),
+        kind,
+        status: statuses[[1, 0, 2, 3, 1, 2, 0][index % 7]],
+        copy: false,
+    }
+})
+
 const statusColors = { 산출대기: 'pending', 산출완료: 'done', 검증대기: 'review', 확정: 'confirmed' }
 const details = [
     { title: '평가설계', label: '설계' },
@@ -29,7 +46,7 @@ type NewEvaluation = Pick<Evaluation, 'number' | 'kind' | 'name'> & { date: Dayj
 export function EvaluationPage() {
     const resultsOnly = useLocation().pathname !== '/'
     const title = resultsOnly ? '평가 결과 조회' : '평가 및 관리'
-    const { rows, update } = useEvaluations()
+    const { rows, update } = useEvaluations(sampleEvaluations)
     const [query, setQuery] = useTabState('query', emptyCriteria)
     const table = useRef<GetRef<typeof Table>>(null)
     const [page, setPage] = useTabState('page', 1)

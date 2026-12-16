@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import dayjs from 'dayjs'
 
+// 평가 관리와 플랜 조회에서 함께 사용하는 임시 플랜 데이터
 const companies = [
     '한빛테크', '다온산업', '새봄에너지', '리온물산', '한울건설', '미래정밀',
     '세림전자', '청명바이오', '온유식품', '해솔금속', '이든소재', '수림제약',
@@ -26,26 +26,11 @@ export type Evaluation = typeof plans[number] & {
     copy: boolean
 }
 
-const samples: Evaluation[] = Array.from({ length: 127 }, (_, index) => {
-    const month = dayjs('2026-12-01').subtract(Math.floor(index / plans.length), 'month')
-    const kind = kinds[(index + month.month() + 1) % kinds.length]
-    return {
-        ...plans[index % plans.length],
-        id: 127 - index,
-        name: month.format('YY.MM') + ' ' + kind,
-        baseDate: month.endOf('month').format('YYYY-MM-DD'),
-        created: month.date(15 - index % plans.length).format('YYYY-MM-DD'),
-        kind,
-        status: statuses[[1, 0, 2, 3, 1, 2, 0][index % 7]],
-        copy: false,
-    }
-})
-
 // 샘플 평가 내역은 홈과 결과 조회에서 공유한다. 새로고침하면 초기화된다.
-export function useEvaluations() {
+export function useEvaluations(initialData: Evaluation[]) {
     const client = useQueryClient()
     const { data: rows } = useQuery({
-        queryKey: ['evaluations'], queryFn: () => samples, initialData: samples,
+        queryKey: ['evaluations'], queryFn: () => initialData, initialData,
         staleTime: Infinity, gcTime: Infinity,
     })
 

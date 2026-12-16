@@ -6,6 +6,10 @@
   "engines": { "node": "^24.0.0" },
   "scripts": {
     "dev": "vite",
+    "setup:ipad": "npm i -D --ignore-scripts webpack@5 webpack-dev-server@4 babel-loader@9 @babel/core@7 @babel/preset-react@7 @babel/preset-typescript@7 css-loader@6 style-loader@3 html-webpack-plugin@5",
+    "dev:ipad": "node webpack.ipad.config.cjs",
+    "build:ipad": "node webpack.ipad.config.cjs --build",
+    "preview:ipad": "python -m http.server 8080 --bind 127.0.0.1 --directory dist-ipad",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "build": "npm run typecheck && vite build",

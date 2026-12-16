@@ -1,4 +1,4 @@
-import { BookOutlined, ExportOutlined } from '@ant-design/icons'
+import { AppstoreOutlined, BookOutlined, ExportOutlined } from '@ant-design/icons'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '@/components/common/Icon/Icon'
@@ -62,6 +62,9 @@ export function Sidebar({ activePath, expanded, onToggle, onVisit }: SidebarProp
     return (
         <nav className={cx('navigation')} aria-label="업무 메뉴">
             <div className={cx('tree')}>{renderMenu(menu)}</div>
+            <a href="/markup" target="_blank" rel="noreferrer" className={cx('guideLink')}>
+                <AppstoreOutlined />Markup<ExportOutlined />
+            </a>
             <a href="/guide" target="_blank" rel="noreferrer" className={cx('guideLink')}>
                 <BookOutlined />개발 가이드<ExportOutlined />
             </a>
