@@ -34,3 +34,74 @@
     min-height: 0;
     min-width: 0;
 }
+
+/* 업무 버튼. data-preview는 샘플 표에서 같은 상태 규칙을 보여 준다. */
+.ant-btn[data-button] {
+    --btn-height: 32px;
+    --btn-bg: var(--color-surface);
+    --btn-fg: var(--button-neutral);
+    --btn-line: var(--button-border);
+    --btn-accent: var(--btn-fg);
+
+    height: var(--btn-height);
+    border-radius: 4px;
+    box-shadow: none;
+
+    &.ant-btn-sm { --btn-height: 28px; }
+    &.ant-btn-lg { --btn-height: 40px; }
+    &.ant-btn-icon-only { width: var(--btn-height); }
+
+    &[data-button="primary"] { --btn-bg: var(--color-brand); }
+    &[data-button="success"] { --btn-bg: var(--button-success); }
+    &[data-button="dangerSolid"] { --btn-bg: var(--button-danger); }
+    &:is([data-button="primary"], [data-button="success"], [data-button="dangerSolid"]) {
+        --btn-fg: var(--color-surface);
+        --btn-line: var(--btn-bg);
+        --btn-accent: var(--color-heading);
+    }
+    &[data-button="secondary"] {
+        --btn-fg: var(--color-brand);
+        --btn-line: var(--btn-fg);
+    }
+    &[data-button="subtle"] {
+        --btn-bg: var(--button-soft);
+        --btn-line: var(--btn-bg);
+    }
+    &[data-button="warning"] {
+        --btn-bg: var(--button-warning-bg);
+        --btn-fg: var(--button-warning);
+        --btn-line: var(--button-warning-border);
+    }
+    &[data-button="danger"] {
+        --btn-fg: var(--button-danger);
+        --btn-line: var(--btn-fg);
+    }
+    &[data-button="text"] {
+        --btn-bg: transparent;
+        --btn-fg: var(--color-brand);
+        --btn-line: transparent;
+    }
+
+    &:is(:enabled, :disabled, [href]) {
+        color: var(--btn-fg);
+        background: var(--btn-bg);
+        border-color: var(--btn-line);
+    }
+    &:not(:disabled, .ant-btn-disabled, .ant-btn-loading) {
+        &:is(:hover, [data-preview="hover"]) { --btn-mix: 10%; }
+        &:is(:active, [data-preview="active"]) { --btn-mix: 20%; }
+        &:is(:hover, :active, [data-preview="hover"], [data-preview="active"]) {
+            background: color-mix(in srgb, var(--btn-accent) var(--btn-mix), var(--btn-bg));
+            border-color: color-mix(in srgb, var(--btn-accent) var(--btn-mix), var(--btn-line));
+        }
+    }
+    &:is(:focus-visible, [data-preview="focus-visible"]) {
+        outline: 2px solid var(--color-brand-text);
+        outline-offset: 2px;
+    }
+    &:is(:disabled, .ant-btn-disabled) {
+        color: var(--button-disabled);
+        background: var(--button-soft);
+        border-color: var(--button-disabled-border);
+    }
+}

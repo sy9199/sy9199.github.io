@@ -99,7 +99,7 @@ export function TaskPage() {
                 </div>
               )}
             />
-            <Button type="primary" htmlType="submit" icon={<PlusOutlined />}>추가</Button>
+            <Button data-button="primary" type="primary" htmlType="submit" icon={<PlusOutlined />}>추가</Button>
           </div>
         </form>
       </Card>

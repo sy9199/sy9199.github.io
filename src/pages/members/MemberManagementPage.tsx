@@ -126,8 +126,8 @@ function MemberTable({ withSearch = false }: { withSearch?: boolean }) {
                             ]} />
                         </Form.Item>
                         <div className="button-group">
-                            <Button htmlType="reset" icon={<ReloadOutlined />}>초기화</Button>
-                            <Button htmlType="submit" type="primary" icon={<SearchOutlined />}>조회</Button>
+                            <Button data-button="neutral" htmlType="reset" icon={<ReloadOutlined />}>초기화</Button>
+                            <Button data-button="primary" htmlType="submit" type="primary" icon={<SearchOutlined />}>조회</Button>
                         </div>
                     </Form>
                 </ConfigProvider>
@@ -135,7 +135,7 @@ function MemberTable({ withSearch = false }: { withSearch?: boolean }) {
             <div className="table-toolbar">
                 <Space>
                     <output>선택한 회원 <strong className={cx('count')}>{selectedKeys.length}</strong>명</output>
-                    <Button type="link" disabled={!selectedKeys.length} onClick={() => setSelectedKeys([])}>선택 해제</Button>
+                    <Button data-button="text" disabled={!selectedKeys.length} onClick={() => setSelectedKeys([])}>선택 해제</Button>
                 </Space>
                 <div className="button-group">
                     <Segmented<SelectionMode>
@@ -160,7 +160,7 @@ function MemberTable({ withSearch = false }: { withSearch?: boolean }) {
                             onSelect: ({ selectedKeys }) => setVisibleColumns(selectedKeys),
                             onDeselect: ({ selectedKeys }) => setVisibleColumns(selectedKeys),
                         }}>
-                            <Button icon={<SettingOutlined />}>열 설정</Button>
+                            <Button data-button="subtle" icon={<SettingOutlined />}>열 설정</Button>
                         </Dropdown>
                     )}
                 </div>

@@ -114,3 +114,13 @@ export default function TaskList() {
 2. [antdTheme.ts](../src/theme/antdTheme.ts)의 `token`에 기본 색상과 크기를, `components`에 버튼과 표 등의 공통값을 둔다. [main.tsx](../src/main.tsx)의 ConfigProvider에서 한 번 적용하면 업무 화면과 가이드가 함께 사용한다. 개별 화면의 배치는 CSS Modules와 `cx()`를 우선하고, 한 영역의 토큰만 바꿀 때는 급여 폼처럼 하위 ConfigProvider로 한정한다. 전역 선택자로 모든 버튼이나 입력을 덮어쓰지 않는다.
 3. 디자인만 변경할 때는 `antd`에서 직접 가져온 컴포넌트에 `classNames`와 `styles`를 적용한다. 자체 컴포넌트 내부 또는 개별 화면에만 필요한 차이가 있으면 해당 폴더에 `*.module.css`를 추가한다. 클래스는 `styles.dialogTitle`처럼 camelCase로 작성한다. [Select 스타일 예제](http://localhost:5173/guide/components/select#styling)에서 공통 입력 폭과 팝업 전용 CSS를 비교할 수 있다.
 4. BEM은 강제하지 않는다. SCSS나 추가 CSS 라이브러리는 사용하지 않는다. 공통 규칙을 변경하면 실행 예제와 이 문서를 함께 검토하고 기존 화면, 좁은 화면, 키보드 이동과 포커스를 확인한다.
+
+## 업무 버튼
+
+Ant Design의 `Button`에 `data-button`을 지정한다. [컴포넌트 가이드](/guide/components/button)와 [마크업](/markup/button)에서 같은 예제를 볼 수 있다.
+
+- `primary` 저장·조회, `secondary` 복사·다운로드, `neutral` 취소·초기화, `subtle` 설정·새로고침
+- `success` 승인·확정, `warning` 반려·회수, `danger` 삭제, `dangerSolid` 삭제 확인, `text` 표 안의 상세보기·수정
+- `size`는 small 28px, medium 32px(기본), large 40px이다. 아이콘 단독 버튼에는 `aria-label`을 지정한다.
+- `disabled`와 `loading`은 Button 속성으로 제어한다. `data-preview`는 상태 비교 예제에서만 사용한다.
+- 색상은 variables.css, 상태별 스타일은 antd.css에서 관리한다. 주황색과 흰색 조합은 일반 크기 글자의 명도 대비가 낮아 주의가 필요하다.

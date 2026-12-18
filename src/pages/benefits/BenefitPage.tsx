@@ -48,7 +48,7 @@ export function BenefitPage() {
         <>
             <div className="page-heading">
                 <Typography.Title level={1} className="page-title">급여설계</Typography.Title>
-                <Button ref={registerButton} type="primary" icon={<PlusOutlined />} onClick={() => showForm(null)}>
+                <Button data-button="primary" ref={registerButton} type="primary" icon={<PlusOutlined />} onClick={() => showForm(null)}>
                     급여 등록
                 </Button>
             </div>
@@ -68,7 +68,7 @@ export function BenefitPage() {
                         title: '관리',
                         width: 96,
                         render: (_, item) => (
-                            <Button aria-label={item.name + ' 수정'} onClick={() => showForm(item)}>수정</Button>
+                            <Button data-button="text" aria-label={item.name + ' 수정'} onClick={() => showForm(item)}>수정</Button>
                         ),
                     },
                 ]}
@@ -95,10 +95,10 @@ export function BenefitPage() {
                 }}
                 footer={
                     <>
-                        <Button type="primary" htmlType="submit" form="benefit-form">
+                        <Button data-button="primary" type="primary" htmlType="submit" form="benefit-form">
                             {editing ? '수정' : '등록'}
                         </Button>
-                        <Button onClick={() => setOpen(false)}>닫기</Button>
+                        <Button data-button="neutral" onClick={() => setOpen(false)}>닫기</Button>
                     </>
                 }
             >

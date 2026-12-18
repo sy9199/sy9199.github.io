@@ -70,7 +70,7 @@ export function FormPage() {
             <section>
                 <h2>File Upload · 첨부파일</h2>
                 <Upload beforeUpload={() => false} maxCount={1}>
-                    <Button icon={<UploadOutlined />}>파일 선택</Button>
+                    <Button data-button="secondary" icon={<UploadOutlined />}>파일 선택</Button>
                 </Upload>
                 <p className="page-description">파일 1개를 선택할 수 있습니다. 서버로 전송되지 않습니다.</p>
             </section>

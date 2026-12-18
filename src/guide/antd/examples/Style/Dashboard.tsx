@@ -53,15 +53,15 @@ export default function Dashboard() {
                         ]} />
                 </div>
                 <div className="button-group">
-                    <Button htmlType="button" onClick={reset}>초기화</Button>
-                    <Button type="primary" htmlType="submit">조회</Button>
+                    <Button data-button="neutral" htmlType="button" onClick={reset}>초기화</Button>
+                    <Button data-button="primary" type="primary" htmlType="submit">조회</Button>
                 </div>
             </form>
 
             <div className="table-toolbar">
                 <output>총 {results.length}건</output>
                 <div className="button-group">
-                    <Button onClick={() => setSorted(!sorted)}>
+                    <Button data-button="subtle" onClick={() => setSorted(!sorted)}>
                         {sorted ? '기본 순서로 복원' : '이름순 정렬'}
                     </Button>
                 </div>

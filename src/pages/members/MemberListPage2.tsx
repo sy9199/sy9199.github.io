@@ -97,7 +97,7 @@ export function MemberListPage2() {
         <div className="content-area list-page">
             <div className="page-heading">
                 <Typography.Title level={1} className="page-title">회원 목록 2</Typography.Title>
-                <Button type="primary" icon={<UserAddOutlined />} onClick={() => navigate('/members/signup')}>
+                <Button data-button="primary" type="primary" icon={<UserAddOutlined />} onClick={() => navigate('/members/signup')}>
                     회원가입
                 </Button>
             </div>
@@ -129,8 +129,8 @@ export function MemberListPage2() {
                         ]} />
                 </div>
                 <div className="button-group">
-                    <Button htmlType="reset" icon={<ReloadOutlined />}>초기화</Button>
-                    <Button type="primary" htmlType="submit" icon={<SearchOutlined />}>조회</Button>
+                    <Button data-button="neutral" htmlType="reset" icon={<ReloadOutlined />}>초기화</Button>
+                    <Button data-button="primary" type="primary" htmlType="submit" icon={<SearchOutlined />}>조회</Button>
                 </div>
             </form>
 

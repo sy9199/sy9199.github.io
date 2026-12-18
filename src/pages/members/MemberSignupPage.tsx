@@ -122,8 +122,8 @@ export function MemberSignupPage() {
                             </ConsentCheckbox>
                         </Form.Item>
                         <div className={cx('button-group buttons-end actions')}>
-                            <Button htmlType="reset">초기화</Button>
-                            <Button type="primary" htmlType="submit" icon={<UserAddOutlined />}>가입하기</Button>
+                            <Button data-button="neutral" htmlType="reset">초기화</Button>
+                            <Button data-button="primary" type="primary" htmlType="submit" icon={<UserAddOutlined />}>가입하기</Button>
                         </div>
                     </Form>
                 </Card>

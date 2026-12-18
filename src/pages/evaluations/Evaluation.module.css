@@ -83,8 +83,6 @@
 
 .grid { border-top: 2px solid #455b78; border-bottom: 1px solid var(--color-border); }
 .grid .detailButton { font-size: 12px; min-width: 56px; }
-.grid .detailButton:enabled { color: var(--color-brand-text); border-color: var(--color-brand-border); }
-.grid .detailButton:enabled:hover { background: var(--color-brand-soft); border-color: var(--color-brand-text); }
 .status {
     display: inline-flex;
     align-items: center;

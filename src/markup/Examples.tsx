@@ -1,4 +1,4 @@
-import { PlusOutlined, SearchOutlined } from '@ant-design/icons'
+import Samples from '@/guide/components/examples/Button/Samples'
 import { Alert, Button, Input, Modal, Pagination, Table, Tabs, Tag, Typography } from 'antd'
 import { useState } from 'react'
 
@@ -38,8 +38,8 @@ export function LayoutPage() {
                     <Input id="name" value={name} onChange={event => setName(event.target.value)} placeholder="이름 입력" allowClear />
                 </div>
                 <div className="button-group">
-                    <Button onClick={() => { setName(''); setKeyword('') }}>초기화</Button>
-                    <Button type="primary" htmlType="submit">조회</Button>
+                    <Button data-button="neutral" onClick={() => { setName(''); setKeyword('') }}>초기화</Button>
+                    <Button data-button="primary" type="primary" htmlType="submit">조회</Button>
                 </div>
             </form>
             <div className="table-toolbar">
@@ -75,37 +75,14 @@ export function ButtonPage() {
     return (
         <>
             <section>
-                <h2>유형</h2>
-                <div className="button-group">
-                    <Button type="primary">저장</Button>
-                    <Button>취소</Button>
-                    <Button type="dashed">추가</Button>
-                    <Button type="text">닫기</Button>
-                    <Button danger>삭제</Button>
-                </div>
-            </section>
-            <section>
-                <h2>크기</h2>
-                <div className="button-group">
-                    <Button size="large">크게</Button>
-                    <Button>기본</Button>
-                    <Button size="small">작게</Button>
-                </div>
-            </section>
-            <section>
-                <h2>아이콘 · 비활성화 · 로딩</h2>
-                <div className="button-group">
-                    <Button icon={<SearchOutlined />}>조회</Button>
-                    <Button icon={<PlusOutlined />} aria-label="추가" />
-                    <Button disabled>저장</Button>
-                    <Button type="primary" loading>저장 중</Button>
-                </div>
+                <h2>유형과 상태</h2>
+                <Samples />
             </section>
             <section className="content-area">
                 <h2>정렬 <code>.button-group</code></h2>
-                <div className="button-group"><Button>왼쪽</Button></div>
-                <div className="button-group buttons-center"><Button>가운데</Button><code>.buttons-center</code></div>
-                <div className="button-group buttons-end"><code>.buttons-end</code><Button>오른쪽</Button></div>
+                <div className="button-group"><Button data-button="neutral">왼쪽</Button></div>
+                <div className="button-group buttons-center"><Button data-button="neutral">가운데</Button><code>.buttons-center</code></div>
+                <div className="button-group buttons-end"><code>.buttons-end</code><Button data-button="neutral">오른쪽</Button></div>
             </section>
         </>
     )
@@ -148,15 +125,16 @@ export function ModalPage() {
         <section>
             <h2>안내 · 삭제 확인</h2>
             <div className="button-group">
-                <Button onClick={() => setOpen(true)}>안내 열기</Button>
-                <Button danger onClick={() => modal.confirm({
+                <Button data-button="neutral" onClick={() => setOpen(true)}>안내 열기</Button>
+                <Button data-button="danger" onClick={() => modal.confirm({
                     title: '선택한 항목을 삭제하시겠습니까?',
                     content: '예시 화면이므로 실제 데이터는 유지됩니다.',
-                    okText: '삭제', cancelText: '취소', okButtonProps: { danger: true },
+                    okText: '삭제', cancelText: '취소', okButtonProps: { 'data-button': 'dangerSolid' },
+                    cancelButtonProps: { 'data-button': 'neutral' },
                 })}>삭제 확인 열기</Button>
             </div>
             <Modal title="저장 완료" open={open} onCancel={() => setOpen(false)}
-                footer={<Button type="primary" onClick={() => setOpen(false)}>확인</Button>}>
+                footer={<Button data-button="primary" type="primary" onClick={() => setOpen(false)}>확인</Button>}>
                 변경한 회원 정보를 저장했습니다.
             </Modal>
             {contextHolder}

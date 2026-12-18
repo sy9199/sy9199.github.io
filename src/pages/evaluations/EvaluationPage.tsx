@@ -112,7 +112,7 @@ export function EvaluationPage() {
         ...details.map(({ title, label }) => ({
             title, key: title, width: 72, align: 'center' as const,
             render: (_: unknown, row: Evaluation) => (
-                <Button size="small" className={cx('detailButton')}
+                <Button data-button="text" size="small" className={cx('detailButton')}
                     disabled={(label === '결과' || label === '테스트') && row.status === '산출대기'}
                     aria-label={row.company + ' ' + title}
                     onClick={() => setDialog({ title, row })}>{label}</Button>
@@ -152,30 +152,31 @@ export function EvaluationPage() {
                 </div>
                 <div className={cx('button-group actions')}>
                     {!resultsOnly && <>
-                        <Button icon={<PlayCircleOutlined />} disabled={!selected.length || locked}
+                        <Button data-button="primary" icon={<PlayCircleOutlined />} disabled={!selected.length || locked}
                             onClick={() => changeStatus('산출완료')}>평가실행</Button>
-                        <Button icon={<CopyOutlined />} disabled={selected.length !== 1} onClick={duplicate}>평가목록복사</Button>
+                        <Button data-button="secondary" icon={<CopyOutlined />} disabled={selected.length !== 1} onClick={duplicate}>평가목록복사</Button>
                         <Popconfirm title={selected.length + '건을 삭제할까요?'} okText="삭제" cancelText="취소"
+                            okButtonProps={{ 'data-button': 'dangerSolid' }} cancelButtonProps={{ 'data-button': 'neutral' }}
                             onConfirm={() => {
                                 update(rows.filter(row => !keys.includes(row.id)))
                                 resetSelection()
                             }}>
-                            <Button danger icon={<DeleteOutlined />} disabled={!selected.length || locked}>평가목록삭제</Button>
+                            <Button data-button="danger" icon={<DeleteOutlined />} disabled={!selected.length || locked}>평가목록삭제</Button>
                         </Popconfirm>
-                        <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreating(true)}>평가목록생성</Button>
+                        <Button data-button="primary" type="primary" icon={<PlusOutlined />} onClick={() => setCreating(true)}>평가목록생성</Button>
                     </>}
-                    <Button icon={<FileExcelOutlined />} disabled={!list.length} title="엑셀용 CSV 다운로드"
+                    <Button data-button="secondary" icon={<FileExcelOutlined />} disabled={!list.length} title="엑셀용 CSV 다운로드"
                         onClick={() => downloadRows(list)}>엑셀다운</Button>
                     {!resultsOnly && <>
-                        <Button disabled={singleStatus !== '검증대기' && singleStatus !== '산출완료'}
+                        <Button data-button={singleStatus === '검증대기' ? 'warning' : 'secondary'} disabled={singleStatus !== '검증대기' && singleStatus !== '산출완료'}
                             onClick={() => changeStatus(singleStatus === '검증대기' ? '산출완료' : '검증대기')}>
                             {singleStatus === '검증대기' ? '검증취소' : '검증대기'}
                         </Button>
-                        <Button disabled={singleStatus !== '검증대기' && singleStatus !== '확정'}
+                        <Button data-button={singleStatus === '확정' ? 'warning' : 'success'} disabled={singleStatus !== '검증대기' && singleStatus !== '확정'}
                             onClick={() => changeStatus(singleStatus === '확정' ? '검증대기' : '확정')}>
                             {singleStatus === '확정' ? '확정취소' : '확정'}
                         </Button>
-                        <Button aria-pressed={copies} onClick={() => {
+                        <Button data-button="primary" aria-pressed={copies} onClick={() => {
                             setCopies(!copies)
                             resetSelection()
                         }}>{copies ? '전체조회' : '사본조회'}</Button>
@@ -219,7 +220,9 @@ export function EvaluationPage() {
                 ]} />}
             </Modal>
             <Modal title="평가목록생성" open={creating} destroyOnHidden okText="생성" cancelText="취소"
-                onCancel={() => setCreating(false)} okButtonProps={{ htmlType: 'submit', form: 'new-evaluation' }}>
+                onCancel={() => setCreating(false)}
+                cancelButtonProps={{ 'data-button': 'neutral' }}
+                okButtonProps={{ 'data-button': 'primary', htmlType: 'submit', form: 'new-evaluation' }}>
                 <Form<NewEvaluation> name="new-evaluation" layout="vertical" onFinish={create}
                     initialValues={{ number: plans.find(plan => plan.number === query.number)?.number ?? plans[0].number, kind: kinds[0], date: dayjs().endOf('month') }}>
                     <Form.Item name="number" label="플랜" rules={[{ required: true }]}>

@@ -46,7 +46,7 @@ export function EvaluationSearch({ onSearch, resultsOnly }: {
                         options={plans.filter(item => item.number.includes(draft.number)).map(item => ({
                             value: item.number, label: item.number + ' · ' + item.company,
                         }))} />
-                    <Button aria-label="플랜 찾기" icon={<SearchOutlined />} onClick={() => {
+                    <Button data-button="subtle" aria-label="플랜 찾기" icon={<SearchOutlined />} onClick={() => {
                         document.getElementById('plan-no')?.focus()
                         setOpen(true)
                     }} />
@@ -74,8 +74,8 @@ export function EvaluationSearch({ onSearch, resultsOnly }: {
                     onChange={status => setDraft({ ...draft, status })} />
             </div>
             <div className={cx('searchButtons')}>
-                <Button type="primary" icon={<SearchOutlined />} htmlType="submit">조회</Button>
-                <Button icon={<ReloadOutlined />} htmlType="reset">초기화</Button>
+                <Button data-button="primary" type="primary" icon={<SearchOutlined />} htmlType="submit">조회</Button>
+                <Button data-button="neutral" icon={<ReloadOutlined />} htmlType="reset">초기화</Button>
             </div>
         </form>
     )

@@ -10,6 +10,16 @@
     --color-heading: #17223a;
     --color-muted: #536176;
     --color-required: #c9323f;
+    --button-neutral: #475569;
+    --button-border: #cbd5e1;
+    --button-soft: #f1f5f9;
+    --button-success: #15803d;
+    --button-warning: #c2410c;
+    --button-warning-bg: #fff7ed;
+    --button-warning-border: #fdba74;
+    --button-danger: #dc2626;
+    --button-disabled: #94a3b8;
+    --button-disabled-border: #e2e8f0;
 
     --font-body: system-ui, sans-serif;
     --font-size-label: 14px;
