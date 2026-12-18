@@ -31,7 +31,7 @@
     .comparison td::before {
         display: block;
         content: attr(data-method);
-        color: var(--color-brand);
+        color: var(--color-brand-text);
         font-weight: var(--font-weight-semibold);
     }
 }

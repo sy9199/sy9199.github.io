@@ -25,9 +25,9 @@ export function Header({ expanded, onToggle }: { expanded: boolean, onToggle: ()
         <header className={cx('site-header header')}>
             <Link to="/" className={cx('brand')} aria-label="연금관리시스템 홈">
                 <svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true">
-                    <path fill="#194cc0" d="M1 26 11 5h7L8 26z" />
-                    <path fill="#3481ef" d="M11 26 23 1h7L18 26z" />
-                    <path fill="#12aca9" d="m21 26 6-13 4 8-2 5z" />
+                    <path fill="var(--color-brand-text)" d="M1 26 11 5h7L8 26z" />
+                    <path fill="var(--color-brand)" d="M11 26 23 1h7L18 26z" />
+                    <path fill="#ffb65e" d="m21 26 6-13 4 8-2 5z" />
                 </svg>
                 연금관리시스템
             </Link>

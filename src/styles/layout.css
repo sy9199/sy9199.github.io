@@ -19,7 +19,7 @@
 }
 
 .main-layout :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-brand-text);
     outline-offset: -2px;
 }
 
@@ -35,7 +35,7 @@
 .app-sidebar {
     grid-area: menu;
     overflow: hidden;
-    background: #f8fafc;
+    background: #faf9f7;
     box-shadow: inset -1px 0 var(--color-border);
 }
 

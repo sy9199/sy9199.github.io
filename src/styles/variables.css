@@ -1,8 +1,12 @@
 :root {
-    --color-background: #f4f6fa;
+    --color-background: #f8f7f5;
     --color-surface: #fff;
-    --color-border: #e1e7f0;
-    --color-brand: #2858c5;
+    --color-border: #e7e4e0;
+    --color-brand: #f58220;
+    --color-on-brand: #321a09;
+    --color-brand-text: #994000;
+    --color-brand-soft: #fff0e2;
+    --color-brand-border: #efb580;
     --color-heading: #17223a;
     --color-muted: #536176;
     --color-required: #c9323f;

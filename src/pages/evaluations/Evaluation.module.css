@@ -11,8 +11,8 @@
     align-items: center;
     gap: 12px 24px;
     padding: 18px 22px;
-    background: #f7f9fc;
-    border-color: #dce3ee;
+    background: #faf9f7;
+    border-color: var(--color-border);
 }
 
 .field, .lookup {
@@ -43,7 +43,7 @@
 
 .lookup > :first-child { flex: 1; min-width: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
 .lookup > button { margin-left: -1px; border-start-start-radius: 0; border-end-start-radius: 0; }
-.plan > input[readonly] { background: #edf1f6; }
+.plan > input[readonly] { background: #f1f0ee; }
 .dates { grid-column: 3; }
 .searchButtons {
     grid-column: 4;
@@ -52,7 +52,7 @@
     flex-direction: column;
     gap: 12px;
     padding-left: 22px;
-    border-left: 1px solid #dce3ed;
+    border-left: 1px solid var(--color-border);
 }
 
 .searchButtons > button { min-width: 102px; }
@@ -77,14 +77,14 @@
 }
 
 .summary output { font-size: 13px; color: var(--color-muted); }
-.summary strong { color: var(--color-brand); }
+.summary strong { color: var(--color-brand-text); }
 .actions { gap: 6px; }
 .actions button { font-size: 13px; padding-inline: 11px; gap: 5px; }
 
-.grid { border-top: 2px solid #455b78; border-bottom: 1px solid #dce3ee; }
+.grid { border-top: 2px solid #455b78; border-bottom: 1px solid var(--color-border); }
 .grid .detailButton { font-size: 12px; min-width: 56px; }
-.grid .detailButton:enabled { color: #2156aa; border-color: #b6cbed; }
-.grid .detailButton:enabled:hover { background: #eef5ff; border-color: var(--color-brand); }
+.grid .detailButton:enabled { color: var(--color-brand-text); border-color: var(--color-brand-border); }
+.grid .detailButton:enabled:hover { background: var(--color-brand-soft); border-color: var(--color-brand-text); }
 .status {
     display: inline-flex;
     align-items: center;

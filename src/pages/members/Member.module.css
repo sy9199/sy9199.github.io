@@ -18,7 +18,7 @@
 }
 
 .count {
-    color: var(--color-brand);
+    color: var(--color-brand-text);
 }
 
 .identity {
@@ -30,8 +30,8 @@
 
 .identity .avatar {
     flex-shrink: 0;
-    color: var(--color-brand);
-    background: #edf3ff;
+    color: var(--color-brand-text);
+    background: var(--color-brand-soft);
     font-weight: var(--font-weight-semibold);
 }
 

@@ -1,6 +1,5 @@
 .guide, .guide-drawer {
   --line: #e2e7ef;
-  --blue: #2459cd;
   --muted: #55647a;
   color: #17233b;
   word-break: keep-all;
@@ -14,7 +13,7 @@
 }
 
 .guide :focus-visible, .guide-drawer :focus-visible {
-  outline: 2px solid #2862db;
+  outline: 2px solid var(--color-brand-text);
   outline-offset: 2px;
 }
 
@@ -30,7 +29,7 @@
 
 .guide .site-lnb {
   border-right: 1px solid var(--line);
-  background: #f8fafd;
+  background: #faf9f7;
   padding: 0 18px 36px;
 }
 
@@ -58,8 +57,8 @@
   }
 
   .logo .anticon {
-    color: white;
-    background: var(--blue);
+    color: var(--color-on-brand);
+    background: var(--color-brand);
     padding: 6px;
     border-radius: 9px;
   }
@@ -68,8 +67,8 @@
   h2 { font-size: 14px; margin: 18px 0 2px; color: #19263e; font-weight: 700; }
   .anticon { font-size: 17px; }
   section a { padding-left: 39px; }
-  a:hover { background: #eff3fa; }
-  a.active { background: #e5edff; color: var(--blue); font-weight: 650; }
+  a:hover { background: #fff6ed; }
+  a.active { background: var(--color-brand-soft); color: var(--color-brand-text); font-weight: 650; }
 }
 
 .guide .workspace {
@@ -89,7 +88,7 @@
   header > .anticon { color: #78879c; font-size: 10px; }
   header a { color: inherit; }
   header a:last-child { margin-left: auto; }
-  a:hover { color: var(--blue); }
+  a:hover { color: var(--color-brand-text); }
   .toggle { display: none; }
 
   main {
@@ -115,7 +114,7 @@
   }
 
   .contents { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-  .contents a, .links a { color: var(--blue); }
+  .contents a, .links a { color: var(--color-brand-text); }
   .contents a:hover, .links a:hover { text-decoration: underline; }
 
   .cards {
@@ -136,7 +135,7 @@
     box-shadow: 0 3px 8px #14203905;
   }
 
-  .cards a:hover { border-color: #88aaf4; box-shadow: 0 5px 16px #20499812; }
+  .cards a:hover { border-color: var(--color-brand); box-shadow: 0 5px 16px #99400012; }
   .symbol {
     display: grid;
     place-items: center;
@@ -144,8 +143,8 @@
     height: 44px;
     font-size: 25px;
     border-radius: 12px;
-    background: #eaf2ff;
-    color: #1762da;
+    background: var(--color-brand-soft);
+    color: var(--color-brand-text);
   }
 
   .components .symbol { background: #f1ebff; color: #7143c7; }
@@ -158,7 +157,7 @@
 
   .example { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .example > :is(h3, h4) { padding: 16px 22px 10px; font-size: 16px; }
-  #basic .basic-import { color: var(--blue); font-family: ui-monospace, monospace; }
+  #basic .basic-import { color: var(--color-brand-text); font-family: ui-monospace, monospace; }
   #basic .contents { margin-top: 12px; padding-bottom: 14px; }
   #basic > section > h3 { margin-top: 28px; }
   #basic h4 { margin: 0; color: #142039; font-weight: 700; letter-spacing: -.035em; }
@@ -183,14 +182,14 @@
   .source button { color: white; }
   .source button:hover { background: #334058; }
   pre { margin: 0; padding: 20px; overflow: auto; font-size: 14px; line-height: 1.75; }
-  .tip { margin-top: 16px; background: #eff5ff; padding: 14px 18px; border-radius: 10px; color: #254377; }
+  .tip { margin-top: 16px; background: var(--color-brand-soft); padding: 14px 18px; border-radius: 10px; color: #753709; }
   .api { overflow: auto; }
   pre code { font-family: ui-monospace, Consolas, monospace; }
   .api table { width: 100%; font-size: 14px; text-align: left; }
   .api caption { caption-side: top; text-align: left; color: var(--muted); padding-bottom: 10px; }
   .api th, .api td { padding: 12px; border-bottom: 1px solid var(--line); }
   .api thead { background: #f5f7fb; }
-  .api td code { color: var(--blue); }
+  .api td code { color: var(--color-brand-text); }
 }
 
 @media (max-width: 1399px) {
@@ -221,7 +220,7 @@
     padding: 10px 22px;
     border-top: 1px solid var(--line);
     font-size: 14px;
-    color: #284c93;
+    color: var(--color-brand-text);
     font-weight: 600;
   }
   summary:focus-visible, pre:focus-visible { outline-offset: -3px; }
@@ -247,10 +246,10 @@
   .compare pre { padding: 16px 0; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
   .compare code { display: block; padding: 0 14px; }
   .compare code > span { display: block; padding: 0 14px; margin-inline: -14px; }
-  .compare .changed { background: #233f65; box-shadow: inset 3px 0 #7ec8ff; }
+  .compare .changed { background: #233f65; box-shadow: inset 3px 0 #ffb65e; }
   #practice .preview { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; }
   .concepts > div { display: grid; grid-template-columns: 28% 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .concepts dt { color: #234b99; font-weight: 650; }
+  .concepts dt { color: var(--color-brand-text); font-weight: 650; }
   .concepts dd { margin: 0; }
   .diagnosis { margin-top: 26px; }
 }
@@ -261,7 +260,7 @@
 
 .guide .workspace, .guide .source, .guide .preview > * { min-width: 0; }
 .guide main:focus-visible { outline: none; }
-.guide main:focus-visible h1 { text-decoration: underline 2px var(--blue); text-underline-offset: 8px; }
+.guide main:focus-visible h1 { text-decoration: underline 2px var(--color-brand-text); text-underline-offset: 8px; }
 :is(.guide, .guide-drawer) nav a, .guide header a, .guide .cards a { text-decoration: none; }
 .guide .site-lnb, .guide pre { scrollbar-width: thin; scrollbar-color: #b1c0d7 transparent; }
 .guide .workspace .cards a:focus-visible { outline-offset: 3px; }

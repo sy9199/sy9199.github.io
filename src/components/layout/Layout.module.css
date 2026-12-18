@@ -31,7 +31,7 @@
     text-decoration: none;
 }
 
-.brand:hover { color: var(--color-brand); }
+.brand:hover { color: var(--color-brand-text); }
 .header .toggle, .bell { font-size: 19px; color: #40516c; }
 .utilities { margin-left: auto; gap: var(--space-4); }
 .utilities .menuSearch { width: clamp(180px, 17vw, 290px); }
@@ -52,8 +52,8 @@
 }
 
 .profile .userIcon {
-    background: #e6eefc;
-    color: #1d50ab;
+    background: var(--color-brand-soft);
+    color: var(--color-brand-text);
     font-weight: 600;
 }
 
@@ -157,11 +157,12 @@
     background: #a3afbf;
 }
 
-.menuItem:hover, .guideLink:hover { background: #edf1f6; color: #142f56; }
+.menuItem:hover, .guideLink:hover { background: #fff6ed; color: #142f56; }
 .menuItem.active {
-    color: #184fba;
+    color: var(--color-brand-text);
     font-weight: 650;
-    background: #e4edff;
+    background: var(--color-brand-soft);
+    box-shadow: inset 3px 0 var(--color-brand);
 }
 
 .pageLink.active::before { background: currentColor; }
